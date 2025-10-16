@@ -1,0 +1,52 @@
+name: Flutter Web Build & Deploy
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.3'
+          channel: 'stable'
+          
+      - name: Get dependencies
+        run: flutter pub get
+        
+      - name: Build Web
+        run: flutter build web --release
+        
+      - name: Create and push deployment branch
+        run: |
+          # Create a temporary directory for the build
+          mkdir -p temp_deploy
+          # Copy only the new build files to temp directory
+          cp -r build/web/* temp_deploy/
+          # Configure git
+          git config --global user.email "github-actions@github.com"
+          git config --global user.name "GitHub Actions"
+          # Create new orphan branch
+          git checkout --orphan deployment
+          # Remove everything from working directory
+          git rm -rf .
+          # Move new build files from temp directory
+          mv temp_deploy/* .
+          rm -rf temp_deploy
+          # Add and commit only the new build files
+          git add .
+          git commit -m "Deploy web build $(date +'%Y-%m-%d %H:%M:%S')"
+          git push origin deployment -f

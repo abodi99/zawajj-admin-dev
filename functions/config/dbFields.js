@@ -1,0 +1,14 @@
+exports.USERS_COLLECTION = 'Users';
+exports.DATA = 'data';
+exports.INTERACTIONS_COLLECTION = 'interactionData';
+exports.PRIVATE_COLLECTION = 'privateData';
+exports.PUBLIC_COLLECTION = 'publicData';
+exports.MATCHES_COLLECTION = 'Matches';
+exports.BLOCKED_USERS_COLLECTION = 'BlockedUsers';
+exports.DELETED_USERS_COLLECTION = 'DeletedUsers';
+exports.BANK_ID_RESULTS_COLLECTION = 'bankIdResults';
+exports.PAST_MATCHES_COLLECTION = 'pastMatches';
+exports.DEVICE_TOKENS_COLLECTION = 'deviceTokens';
+exports.RECEIVED_LIKES = 'receivedLikes';
+exports.SENT_LIKES = 'sentLikes';
+exports.CURRENT_MATCH_ID = 'currentMatchId';
